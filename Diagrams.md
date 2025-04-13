@@ -48,7 +48,7 @@ This architecture ensures scalability, fault tolerance, service recovery, and ef
 ![FLOW DIAGRAM SUCCESSFUL INITIAL COMMUNICATION](https://github.com/user-attachments/assets/79b38004-c2b1-4e04-b1a6-aa81ad39fb36)
 
 
-[You can find the architectural diagram here](https://miro.com/welcomeonboard/RFdVTWhDeTNqUnJ4UWVBMlNEbDFDOEQ5UjZCcWNPekRrbDBjNzdGSGUyMVhDaFVFWmdBSDljSG9OenhDT1MwTjhOdU9keSsvZmxVRFJwOHA3TVF1TzVpTnZaSUF6Y1JLYUFaMktYMlh4cGhUbGFENjJXZmN1blpVN09sNTA0VnNhWWluRVAxeXRuUUgwWDl3Mk1qRGVRPT0hdjE=?share_link_id=149049422383)
+[You can find the flow diagram here](https://miro.com/welcomeonboard/RFdVTWhDeTNqUnJ4UWVBMlNEbDFDOEQ5UjZCcWNPekRrbDBjNzdGSGUyMVhDaFVFWmdBSDljSG9OenhDT1MwTjhOdU9keSsvZmxVRFJwOHA3TVF1TzVpTnZaSUF6Y1JLYUFaMktYMlh4cGhUbGFENjJXZmN1blpVN09sNTA0VnNhWWluRVAxeXRuUUgwWDl3Mk1qRGVRPT0hdjE=?share_link_id=149049422383)
 
 </div>
 
@@ -70,7 +70,7 @@ This flow represents the ideal path when the target microservice is active and r
 ![FLOW DIAGRAM FAIL-OVER MANAGEMENT](https://github.com/user-attachments/assets/0d09e6ac-3822-4286-a88d-24f430b3a3ab)
 
 
-[You can find the architectural diagram here](https://miro.com/welcomeonboard/RFdVTWhDeTNqUnJ4UWVBMlNEbDFDOEQ5UjZCcWNPekRrbDBjNzdGSGUyMVhDaFVFWmdBSDljSG9OenhDT1MwTjhOdU9keSsvZmxVRFJwOHA3TVF1TzVpTnZaSUF6Y1JLYUFaMktYMlh4cGhUbGFENjJXZmN1blpVN09sNTA0VnNhWWluRVAxeXRuUUgwWDl3Mk1qRGVRPT0hdjE=?share_link_id=149049422383)
+[You can find the flow diagram here](https://miro.com/welcomeonboard/RFdVTWhDeTNqUnJ4UWVBMlNEbDFDOEQ5UjZCcWNPekRrbDBjNzdGSGUyMVhDaFVFWmdBSDljSG9OenhDT1MwTjhOdU9keSsvZmxVRFJwOHA3TVF1TzVpTnZaSUF6Y1JLYUFaMktYMlh4cGhUbGFENjJXZmN1blpVN09sNTA0VnNhWWluRVAxeXRuUUgwWDl3Mk1qRGVRPT0hdjE=?share_link_id=149049422383)
 
 </div>
 
@@ -88,7 +88,3 @@ MOM then checks in the Redis database:
 - If the result is available and has not expired, MOM retrieves and returns it.
 - If the result is not available, MOM informs the API Gateway that the task is still being processed or that it has expired, depending on the TTL.
 This design ensures fault tolerance in the system by handling microservice downtime gracefully and asynchronously processing tasks until the result can be delivered to the client.
-
-### 2.3. API Communication
-#### 2.3.1. Image
-#### 2.3.2. Explanation
