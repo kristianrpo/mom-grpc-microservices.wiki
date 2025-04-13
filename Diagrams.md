@@ -38,3 +38,14 @@ To secure access, a Security Group is defined with specific inbound rules allowi
 - 50054: gRPC SUBTRACTION
 
 This architecture ensures scalability, fault tolerance, service recovery, and efficient request routing through a fully containerized microservices system using modern DevOps practices.
+
+## 2. Flow Diagrams
+### 2.1. Successful Initial Communication
+#### 2.1.1. Image
+#### 2.1.2. Explanation
+### 2.2. Fail-over Management
+#### 2.2.1. Image
+#### 2.2.2. Explanation
+### 2.3. API Communication
+#### 2.3.1. Image
+#### 2.3.2. Explanation
