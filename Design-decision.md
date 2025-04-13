@@ -1,13 +1,13 @@
 To ensure a scalable and resilient distributed system, we made key technology choices:
 
-## 1. FastAPI for API Gateway:
+## 1. FastAPI for API Gateway
 
 - **High Performance:** Built on ASGI (Asynchronous Server Gateway Interface), enabling efficient handling of concurrent requests.
 - **REST to gRPC Translation:** Simplifies exposing gRPC microservices to REST clients with automatic OpenAPI documentation.
 - **Async Support:** Seamlessly integrates with our async gRPC calls, improving throughput.
 - **Easy Prototyping:** Rapid development with Python, reducing boilerplate code while maintaining robustness.
 
-## 2. Redis as Storage:
+## 2. Redis as Storage
 
 Our system uses Redis as the backbone for storing pending tasks and responses in our Message-Oriented Middleware (MOM) service. We chose Redis to power our MOM service’s task queue because it delivers:
 
@@ -19,3 +19,23 @@ Our system uses Redis as the backbone for storing pending tasks and responses in
 - **No Complex Broker Setup:** Unlike RabbitMQ/Kafka, Redis requires minimal configuration—just a running instance.
 - **TTL-Based Cleanup:** Automatic key expiration (SETEX) prevents memory leaks from orphaned tasks.
 - **Horizontal Scaling:** Redis Cluster distributes data across nodes, handling high throughput.
+
+## 3. Docker Swarm Manager-Worker Architecture
+
+We designed our cluster with a clear manager-worker separation:
+
+### 1. Roles Defined
+- Manager Node (API Gateway):
+  - Runs the Swarm control plane (orchestrates workers).
+  - Hosts the API Gateway service (routes client requests to workers).
+  - Handles service discovery and load balancing.
+- Worker Nodes (Microservices):
+  - Execute stateless microservices (multiplication, subtraction, sum, MOM).
+  - Scale horizontally (e.g., microservice-sum: replicas: 2).
+  - Report status to the manager.
+
+We chose this design because it delivers:
+
+- Fault Isolation: Manager failure doesn’t crash workers (Swarm elects a new manager).
+- Scalability: Workers focus on processing; the manager handles routing.
+- Security: Only the manager needs Swarm control plane access.
