@@ -13,4 +13,4 @@ Our system uses Redis as the backbone for storing pending tasks and responses in
 
 - **Speed:** Redis keeps data in RAM, allowing microsecond read/write speeds—critical for minimizing latency in task queuing and retrieval.
 - **Optimized for Queue Operations:**
- - lks
+  - si
