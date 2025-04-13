@@ -24,10 +24,10 @@ If you want to know more about the user stories, you can go the [BACKLOG][9].
 [1]: https://github.com/SaraCmque
 [2]: https://github.com/kristianrpo
 [3]: https://github.com/EvelynZapata20
-[4]: https://github.com/mom-grpc-microservices/wiki/Diagrams
-[5]: https://github.com/mom-grpc-microservices/wiki/Design-decision
-[6]: https://github.com/mom-grpc-microservices/wiki/Components-description
-[7]: https://github.com/mom-grpc-microservices/wiki/Testing-and-integration
-[8]: https://github.com/mom-grpc-microservices/wiki/System-performance-analysis
+[4]: https://github.com/kristianrpo/mom-grpc-microservices/wiki/Diagrams
+[5]: https://github.com/kristianrpo/mom-grpc-microservices/wiki/Design-decision
+[6]: https://github.com/kristianrpo/mom-grpc-microservices/wiki/Components-description
+[7]: https://github.com/kristianrpo/mom-grpc-microservices/wiki/Testing-and-integration
+[8]: https://github.com/kristianrpo/mom-grpc-microservices/wiki/System-performance-analysis
 [9]: https://github.com/users/kristianrpo/projects/5
 
