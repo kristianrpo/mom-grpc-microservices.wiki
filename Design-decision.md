@@ -7,3 +7,10 @@ To ensure a scalable and resilient distributed system, we made key technology ch
 - **Async Support:** Seamlessly integrates with our async gRPC calls, improving throughput.
 - **Easy Prototyping:** Rapid development with Python, reducing boilerplate code while maintaining robustness.
 
+## 2. Redis as Storage:
+
+Our system uses Redis as the backbone for storing pending tasks and responses in our Message-Oriented Middleware (MOM) service. We chose Redis to power our MOM service’s task queue because it delivers:
+
+- **Speed:** Redis keeps data in RAM, allowing microsecond read/write speeds—critical for minimizing latency in task queuing and retrieval.
+- **Optimized for Queue Operations:**
+ - lks
