@@ -75,6 +75,19 @@ This flow represents the ideal path when the target microservice is active and r
 </div>
 
 #### 2.2.2. Explanation
+This diagram illustrates the failover handling flow when a client requests a microservice that is currently inactive
+The process begins when the Client (Instance #1) sends a request via REST API to the API Gateway (Instance #2). The API Gateway evaluates the availability of the requested microservice and determines that the service is not currently active.
+
+As a result, the API Gateway communicates with the MOM (Message-Oriented Middleware) component (Instance #3) using gRPC. The MOM is responsible for enqueuing the task in a point-to-point queue (P2P) dedicated to that specific microservice. MOM then replies to the API Gateway to confirm that the task has been successfully queued.
+
+Once the microservice becomes active (e.g., Instance #4 or #5), it begins polling its specific Redis queue to retrieve any pending tasks. Upon retrieving one, it processes the request and sends the result back to MOM via gRPC. The MOM then stores the response in a Redis database (Instance #6) along with a TTL (Time-To-Live) value. MOM responds to the microservice indicating whether the result was successfully stored.
+
+After this, the client begins requesting the result of its task via the REST API. The API Gateway forwards these requests to the MOM via gRPC.
+
+MOM then checks in the Redis database:
+- If the result is available and has not expired, MOM retrieves and returns it.
+- If the result is not available, MOM informs the API Gateway that the task is still being processed or that it has expired, depending on the TTL.
+This design ensures fault tolerance in the system by handling microservice downtime gracefully and asynchronously processing tasks until the result can be delivered to the client.
 
 ### 2.3. API Communication
 #### 2.3.1. Image
