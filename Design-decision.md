@@ -13,4 +13,9 @@ Our system uses Redis as the backbone for storing pending tasks and responses in
 
 - **Speed:** Redis keeps data in RAM, allowing microsecond read/write speeds—critical for minimizing latency in task queuing and retrieval.
 - **Optimized for Queue Operations:**
-  - si
+  - RPUSH/LPOP (for FIFO task processing)
+  - SETEX (auto-expiring responses)
+  - Atomic operations ensure no race conditions.
+- **No Complex Broker Setup:** Unlike RabbitMQ/Kafka, Redis requires minimal configuration—just a running instance.
+- **TTL-Based Cleanup:** Automatic key expiration (SETEX) prevents memory leaks from orphaned tasks.
+- **Horizontal Scaling:** Redis Cluster distributes data across nodes, handling high throughput.
