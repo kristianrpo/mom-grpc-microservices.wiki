@@ -28,11 +28,12 @@ We designed our cluster with a clear manager-worker separation:
 - Manager Node (API Gateway):
   - Runs the Swarm control plane (orchestrates workers).
   - Hosts the API Gateway service (routes client requests to workers).
-  - Handles service discovery and load balancing.
+  - Handles service discovery and **load balancing.**
 - Worker Nodes (Microservices):
   - Execute stateless microservices (multiplication, subtraction, sum, MOM).
   - Scale horizontally (e.g., microservice-sum: replicas: 2).
   - Report status to the manager.
+  - Auto-register with Swarm’s **internal load balancer** for traffic distribution.
 
 We chose this design because it delivers:
 
