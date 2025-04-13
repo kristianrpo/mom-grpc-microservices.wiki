@@ -42,10 +42,40 @@ This architecture ensures scalability, fault tolerance, service recovery, and ef
 ## 2. Flow Diagrams
 ### 2.1. Successful Initial Communication
 #### 2.1.1. Image
+
+<div align="center">
+
+![FLOW DIAGRAM SUCCESSFUL INITIAL COMMUNICATION](https://github.com/user-attachments/assets/79b38004-c2b1-4e04-b1a6-aa81ad39fb36)
+
+
+[You can find the architectural diagram here](https://miro.com/welcomeonboard/RFdVTWhDeTNqUnJ4UWVBMlNEbDFDOEQ5UjZCcWNPekRrbDBjNzdGSGUyMVhDaFVFWmdBSDljSG9OenhDT1MwTjhOdU9keSsvZmxVRFJwOHA3TVF1TzVpTnZaSUF6Y1JLYUFaMktYMlh4cGhUbGFENjJXZmN1blpVN09sNTA0VnNhWWluRVAxeXRuUUgwWDl3Mk1qRGVRPT0hdjE=?share_link_id=149049422383)
+
+</div>
+
 #### 2.1.2. Explanation
+This diagram illustrates a successful initial communication flow between a client and a microservice through an API Gateway using REST and gRPC protocols.
+- The process begins with the Client (Instance #1) sending a REST API request to the API Gateway (Instance #2), specifying the microservice it wants to interact with.
+- The API Gateway processes the request and determines which microservice is required.
+- It then checks whether the corresponding microservice instance is currently active.
+- If the microservice is available, the API Gateway initiates a gRPC request to that microservice.
+- The Microservice (e.g., Instance #4 or #5) processes the request and sends back a gRPC response to the API Gateway.
+- Finally, the API Gateway sends the response back to the Client, completing the communication successfully.
+This flow represents the ideal path when the target microservice is active and responsive. It ensures real-time interaction between client and service with proper request routing, service resolution, and response delivery.
+
 ### 2.2. Fail-over Management
 #### 2.2.1. Image
+
+<div align="center">
+
+![FLOW DIAGRAM FAIL-OVER MANAGEMENT](https://github.com/user-attachments/assets/0d09e6ac-3822-4286-a88d-24f430b3a3ab)
+
+
+[You can find the architectural diagram here](https://miro.com/welcomeonboard/RFdVTWhDeTNqUnJ4UWVBMlNEbDFDOEQ5UjZCcWNPekRrbDBjNzdGSGUyMVhDaFVFWmdBSDljSG9OenhDT1MwTjhOdU9keSsvZmxVRFJwOHA3TVF1TzVpTnZaSUF6Y1JLYUFaMktYMlh4cGhUbGFENjJXZmN1blpVN09sNTA0VnNhWWluRVAxeXRuUUgwWDl3Mk1qRGVRPT0hdjE=?share_link_id=149049422383)
+
+</div>
+
 #### 2.2.2. Explanation
+
 ### 2.3. API Communication
 #### 2.3.1. Image
 #### 2.3.2. Explanation
