@@ -7,15 +7,16 @@ Welcome to the mom-grpc-microservices wiki!
 <br/>
 <br/>
 
-**mom-grpc-microservices** is a project developed for the Special Topics in Telematics course at EAFIT University. The objective was to design a distributed system where a client can consume various microservices. In the event that a microservice is not available, the system implements a failover mechanism that stores pending tasks using a Message-Oriented Middleware (MOM) component, allowing those tasks to be processed later when the service becomes available again. In addition, the project was deployed on AWS. The project was developed by:
+**mom-grpc-microservices** is a project developed for the Special Topics in Telematics course at EAFIT University. The objective was to design a distributed system where a client can consume various microservices. In the event that a microservice is not available, the system implements a failover mechanism that stores pending tasks using a Message-Oriented Middleware (MOM) component, allowing those tasks to be processed later when the service becomes available again.
+If you want to know more about the user stories, you can go the [BACKLOG][9].
+
+</div>
+
+In addition, the project was deployed on AWS. The project was developed by:
 
 - [Sara Cortes][1]: svcortesm@eafit.edu.co
 - [Kristian Restrepo][2]: krestrepoo@eafit.edu.co
 - [Evelyn Zapata][3]: eazapatat@eafit.edu.co
-
-If you want to know more about the user stories, you can go the [BACKLOG][9].
-
-</div>
 
 
 ### Additional Pages
