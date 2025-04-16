@@ -24,7 +24,7 @@ Our system uses Redis as the backbone for storing pending tasks and responses in
 
 We designed our cluster with a clear manager-worker separation:
 
-### 1. Roles Defined
+### 3.1. Roles Defined
 - Manager Node (API Gateway):
   - Runs the Swarm control plane (orchestrates workers).
   - Hosts the API Gateway service (routes client requests to workers).
