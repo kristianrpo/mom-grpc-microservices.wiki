@@ -1,5 +1,3 @@
-# Test Documentation
-
 ## 1. Testing Scope
 - **Integration Testing**: 
   - API Gateway ↔ Microservices communication
