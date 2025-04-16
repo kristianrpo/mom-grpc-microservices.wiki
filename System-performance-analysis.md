@@ -1,4 +1,4 @@
-# Response Time
+## 1. Response Time
 Processing time measurements were taken for tasks executed both in a local environment and on AWS, using the log files stored by client_id. Measurements were performed while services were available and also by forcibly terminating their containers to test failure scenarios. These actions yielded the following results:
 
 <br><img src="https://github.com/user-attachments/assets/e719095d-7de1-4efd-8ffa-e6bb5b2e5bef" width="300"/><br>
@@ -11,10 +11,10 @@ This behavior can be explained by AWS’s automatic service recovery logic: when
 It’s also important to note that the client sends requests every 5 seconds, which directly impacts these results. It's likely that many requests align with the moment when the service has just recovered, leading to latencies that closely match the polling interval. This reinforces the perceived uniformity in failover response times.
 The absence of outliers or sudden variations further supports the idea that the failover mechanism works correctly, albeit with a noticeable impact on latency.
 
-## Requests per Minute
+### 1.1. Requests per Minute
 Considering the average response time of immediate responses is approximately 0.2912 seconds, a single client could ideally process up to 206 requests per minute. This efficiency is further enhanced by the use of threads to track tasks in the background, allowing concurrent execution without blocking the terminal. As a result, multiple tasks can be managed simultaneously, improving the system's responsiveness under high-concurrency scenarios.
 
 ---
 
-# Scalability
+## 2. Scalability
 Given that the entire system is deployed on AWS, using Docker containers orchestrated through Docker Swarm, with multiple replicas per microservice and an internal load balancer that distributes incoming requests, we can confidently say that the project presents a highly scalable architecture. Moreover, the ability to self-heal —replicas automatically restarting in case of failure— ensures high availability and resilience, which are essential features for distributed applications expected to handle variable workloads efficiently.
