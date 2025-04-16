@@ -40,3 +40,12 @@ We chose this design because it delivers:
 - Fault Isolation: Manager failure doesn’t crash workers (Swarm elects a new manager).
 - Scalability: Workers focus on processing; the manager handles routing.
 - Security: Only the manager needs Swarm control plane access.
+
+## 4. Unified Development with Python
+To streamline development and ensure consistency across the system, we chose Python as the programming language for all major components: the client, API Gateway, each microservice, and the MOM (Message-Oriented Middleware) service. This decision was based on several factors:
+- **Team Expertise:** Python is well-known and widely used within our team, reducing the learning curve and increasing productivity.
+- **Simplicity and Readability:** Python’s clean syntax and vast ecosystem allow for rapid development without sacrificing maintainability.
+- **Seamless Communication:** Python supports both REST (via FastAPI) and gRPC (via grpcio), making it ideal for building services that expose and consume APIs efficiently.
+- **Rich Ecosystem:** Python’s mature libraries and tools (e.g., asyncio, FastAPI, grpcio, redis-py) simplified implementation of asynchronous communication, service orchestration, and data handling.
+
+This unified tech stack not only accelerated development but also facilitated debugging, testing, and onboarding new contributors.
